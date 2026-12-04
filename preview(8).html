@@ -1,0 +1,682 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7655df">
+<title>رحلة المائة ﷺ</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --main:#7655df;
+  --dark:#5434b4;
+  --soft:#eee8ff;
+  --bg:#f5f1ff;
+  --accent:#ffbd43;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:16px 11px 25px;
+  font-family:'Tajawal',sans-serif;
+  color:#39334f;
+  background:var(--bg);
+  transition:background .6s;
+}
+
+.container{
+  max-width:460px;
+  margin:auto;
+}
+
+.header{
+  text-align:center;
+  margin-bottom:16px;
+}
+
+.logo{
+  display:inline-block;
+  padding:9px 24px;
+  background:var(--main);
+  color:white;
+  border-radius:15px 15px 5px 15px;
+  font-size:22px;
+  font-weight:900;
+  box-shadow:0 4px 0 var(--dark);
+  transition:background .5s;
+}
+
+.permanent-hadith{
+  background:#fff7d9;
+  border:2px solid #f5d77b;
+  border-radius:17px;
+  padding:12px;
+  text-align:center;
+  margin-bottom:13px;
+}
+
+.permanent-hadith .label{
+  color:#a67517;
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:5px;
+}
+
+.permanent-hadith .text{
+  color:#70521b;
+  font-size:16px;
+  line-height:1.8;
+  font-weight:900;
+}
+
+.permanent-hadith .source{
+  color:#a58a56;
+  font-size:11px;
+  margin-top:4px;
+}
+
+.panel{
+  background:white;
+  border:2px solid #e9e3f6;
+  border-radius:23px;
+  padding:15px;
+  box-shadow:0 4px 0 #e4def1;
+}
+
+.level-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.level{
+  background:var(--soft);
+  color:var(--dark);
+  padding:7px 13px;
+  border-radius:25px;
+  font-size:13px;
+  font-weight:900;
+  transition:.5s;
+}
+
+.level-icon{font-size:21px}
+
+.progress-label{
+  display:flex;
+  justify-content:space-between;
+  color:#9991aa;
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.progress{
+  height:10px;
+  background:#eeeaf5;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress-fill{
+  width:0;
+  height:100%;
+  background:linear-gradient(90deg,var(--accent),var(--main));
+  border-radius:20px;
+  transition:width .4s,background .5s;
+}
+
+.score-area{
+  text-align:center;
+  padding:22px 5px 15px;
+}
+
+.score-caption{
+  color:#928aa4;
+  font-size:14px;
+  font-weight:800;
+}
+
+.score{
+  color:var(--main);
+  font-size:86px;
+  line-height:1.2;
+  font-weight:900;
+  direction:ltr;
+  text-shadow:3px 4px 0 var(--soft);
+  transition:color .5s,transform .2s;
+}
+
+.score.bump{transform:scale(1.1)}
+
+.score-total{
+  color:#aaa3b7;
+  font-size:13px;
+  font-weight:700;
+}
+
+.add{
+  display:block;
+  width:100%;
+  margin-top:12px;
+  padding:16px;
+  border:0;
+  border-radius:16px;
+  background:linear-gradient(120deg,var(--main),var(--dark));
+  color:white;
+  font-family:inherit;
+  font-size:20px;
+  font-weight:900;
+  box-shadow:0 5px 0 var(--dark);
+  cursor:pointer;
+  transition:background .5s,transform .15s;
+}
+
+.add:active{
+  transform:translateY(4px);
+  box-shadow:0 1px 0 var(--dark);
+}
+
+.add:disabled{opacity:.6}
+
+.controls{
+  display:flex;
+  gap:9px;
+  margin-top:12px;
+}
+
+.control{
+  flex:1;
+  padding:10px 5px;
+  border:2px solid #e9e4f3;
+  border-radius:12px;
+  background:white;
+  color:#756a91;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.steps{
+  display:flex;
+  gap:5px;
+  margin-top:19px;
+}
+
+.step{
+  flex:1;
+  height:8px;
+  border-radius:20px;
+  background:#eae7f2;
+  transition:background .4s,transform .3s;
+}
+
+.step.done{background:var(--main)}
+.step.active{
+  background:var(--accent);
+  transform:scaleY(1.5);
+}
+
+.milestone-text{
+  text-align:center;
+  color:#aaa2b8;
+  font-size:12px;
+  font-weight:700;
+  margin-top:9px;
+}
+
+.notice{
+  display:none;
+  margin-top:14px;
+  padding:13px;
+  border-radius:16px;
+  animation:show .4s ease;
+}
+
+.notice.visible{display:block}
+
+.notice h3{
+  font-size:15px;
+  margin:0 0 8px;
+  font-weight:900;
+}
+
+.notice p{
+  margin:6px 0;
+  font-size:14px;
+  line-height:1.85;
+  font-weight:700;
+}
+
+.notice .hadith{
+  font-size:15px;
+  font-weight:900;
+}
+
+.notice .source{
+  font-size:11px;
+  opacity:.75;
+  margin-top:8px;
+}
+
+.notice30{
+  background:#e4f8ff;
+  border:2px solid #85d9ef;
+  color:#235e78;
+}
+
+.notice60{
+  background:#fff1dc;
+  border:2px solid #ffd18a;
+  color:#79501e;
+}
+
+.friendly{
+  background:white;
+  border:1px dashed #e6bd68;
+  border-radius:12px;
+  padding:11px;
+  margin-top:10px;
+  color:#66512d;
+  line-height:1.85;
+  font-size:13px;
+  font-weight:700;
+}
+
+.friendly strong{color:#bd7a15}
+
+.toast{
+  position:fixed;
+  bottom:18px;
+  left:50%;
+  transform:translate(-50%,20px);
+  opacity:0;
+  background:#40365f;
+  color:white;
+  padding:10px 19px;
+  border-radius:30px;
+  font-weight:900;
+  font-size:13px;
+  transition:.25s;
+  z-index:10;
+  white-space:nowrap;
+  pointer-events:none;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+/* شاشة النهاية */
+.end-screen{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(39,29,75,.82);
+  backdrop-filter:blur(7px);
+}
+
+.end-screen.show{
+  display:flex;
+  animation:show .4s ease;
+}
+
+.end-card{
+  width:min(100%,370px);
+  background:white;
+  border-radius:27px;
+  padding:30px 20px 25px;
+  text-align:center;
+  border:4px solid var(--accent);
+  box-shadow:0 8px 0 var(--dark);
+  animation:pop .5s ease;
+}
+
+.end-icon{
+  font-size:55px;
+  margin-bottom:10px;
+}
+
+.end-card h2{
+  margin:0;
+  font-size:25px;
+  color:var(--main);
+}
+
+.end-card p{
+  color:#817895;
+  font-size:15px;
+  font-weight:700;
+  line-height:1.8;
+  margin:12px 0 20px;
+}
+
+.end-count{
+  background:var(--soft);
+  border-radius:16px;
+  padding:12px;
+  color:var(--dark);
+  font-size:24px;
+  font-weight:900;
+  margin-bottom:18px;
+}
+
+.restart{
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:15px;
+  background:var(--main);
+  color:white;
+  font-family:inherit;
+  font-size:17px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 4px 0 var(--dark);
+}
+
+.restart:active{
+  transform:translateY(3px);
+  box-shadow:0 1px 0 var(--dark);
+}
+
+@keyframes show{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes pop{
+  from{opacity:0;transform:scale(.85)}
+  to{opacity:1;transform:scale(1)}
+}
+
+@media(max-width:360px){
+  .score{font-size:72px}
+  .logo{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <header class="header">
+    <div class="logo">رحلة المائة ﷺ</div>
+  </header>
+
+  <section class="permanent-hadith">
+    <div class="label">فضل الصلاة على النبي ﷺ</div>
+    <div class="text">
+      «مَنْ صَلَّى عَلَيَّ وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا»
+    </div>
+    <div class="source">رواه مسلم (٤٠٨)</div>
+  </section>
+
+  <main class="panel">
+
+    <div class="level-row">
+      <span class="level" id="level">المرحلة الأولى</span>
+      <span class="level-icon" id="levelIcon">🌱</span>
+    </div>
+
+    <div class="progress-label">
+      <span>التقدم</span>
+      <span id="percentage">٠٪</span>
+    </div>
+
+    <div class="progress">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <section class="score-area">
+      <div class="score-caption">عدد الصلوات</div>
+      <div class="score" id="score">٠</div>
+      <div class="score-total">من ١٠٠</div>
+    </section>
+
+    <button class="add" id="add" onclick="addOne()">
+      صلِّ على النبي ﷺ
+    </button>
+
+    <div class="controls">
+      <button class="control" onclick="undo()">↩ تراجع</button>
+      <button class="control" onclick="reset()">⟳ إعادة العداد</button>
+    </div>
+
+    <div class="steps" id="steps"></div>
+    <div class="milestone-text" id="milestoneText">ابدأ رحلتك</div>
+
+    <section class="notice notice30" id="notice30">
+      <h3>وقفة عند ٣٠ صلاة</h3>
+      <p class="hadith">
+        «إِنَّ مِنْ أَفْضَلِ أَيَّامِكُمْ يَوْمَ الْجُمُعَةِ، فَأَكْثِرُوا عَلَيَّ مِنَ الصَّلَاةِ فِيهِ، فَإِنَّ صَلَاتَكُمْ مَعْرُوضَةٌ عَلَيَّ».
+      </p>
+      <p>
+        قالوا: يا رسول الله، وكيف تعرض صلاتنا عليك وقد أرمت؟
+        فقال: «إِنَّ اللَّهَ عَزَّ وَجَلَّ حَرَّمَ عَلَى الْأَرْضِ أَجْسَادَ الْأَنْبِيَاءِ».
+      </p>
+      <div class="source">
+        من حديث أوس بن أوس رضي الله عنه، رواه أبو داود (١٠٤٧)، والنسائي (١٣٧٤)، وابن ماجه (١٠٨٥). صححه الألباني.
+      </div>
+    </section>
+
+    <section class="notice notice60" id="notice60">
+      <h3>وقفة عند ٦٠ صلاة</h3>
+      <p class="hadith">
+        «مَنْ غَسَّلَ يَوْمَ الْجُمُعَةِ وَاغْتَسَلَ، ثُمَّ بَكَّرَ وَابْتَكَرَ، وَمَشَى وَلَمْ يَرْكَبْ، وَدَنَا مِنَ الْإِمَامِ فَاسْتَمَعَ وَلَمْ يَلْغُ، كَانَ لَهُ بِكُلِّ خُطْوَةٍ عَمَلُ سَنَةٍ، أَجْرُ صِيَامِهَا وَقِيَامِهَا».
+      </p>
+      <div class="source">
+        رواه أبو داود والترمذي والنسائي وابن ماجه، وصححه الألباني.
+      </div>
+
+      <div class="friendly">
+        <strong>يعني الحديث بيقول لنا إيه؟</strong>
+        <br>
+        في حديث عن النبي ﷺ بيقول: إن اللي بــ........
+        <br>
+        1/ يتوضا ويغتسل 💦
+        <br>
+        2/ وييجي بدري. ومن أول الخطبة.. ويسمعها كويس ويركز فيها...
+        <br>
+        3/ وميتكلمش مع حد خالص خالص.. ويركز وميلعبش حتى في المفاتيح او في ظوافره او فالسجادة.. 😅
+        <br>
+        4/ ويمشي للمسجد من غير عربية او عجلة 🚲
+        <br>
+        اللي يعمل دا كله هيكون ليه بكل خطوة للمسجد
+        <br>
+        <strong>* صيام سنة كاملة وقيام ليلها! *</strong>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- شاشة النهاية -->
+<div class="end-screen" id="endScreen">
+  <div class="end-card">
+    <div class="end-icon">🏆</div>
+    <h2>أحسنت! أتممت الرحلة</h2>
+    <p>وصلت إلى ١٠٠ صلاة على النبي ﷺ.</p>
+    <div class="end-count">١٠٠ / ١٠٠</div>
+    <button class="restart" onclick="newJourney()">ابدأ رحلة جديدة</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let count=Number(localStorage.getItem("salawat_count")||0);
+count=Math.max(0,Math.min(100,count));
+
+const themes=[
+  {main:"#7655df",dark:"#5434b4",soft:"#eee8ff",bg:"#f5f1ff",accent:"#ffbd43"},
+  {main:"#ef4c9c",dark:"#b92570",soft:"#ffe3f1",bg:"#fff1f8",accent:"#ffd34f"},
+  {main:"#11aeca",dark:"#087a9a",soft:"#ddf8ff",bg:"#effcff",accent:"#ffcc46"},
+  {main:"#35b96e",dark:"#18834a",soft:"#e0ffeb",bg:"#f1fff5",accent:"#ffca45"},
+  {main:"#ed9d22",dark:"#a96308",soft:"#fff0d4",bg:"#fff9ed",accent:"#f15a9a"},
+  {main:"#8b56dc",dark:"#5930a4",soft:"#eee3ff",bg:"#f7f1ff",accent:"#ffcc48"},
+  {main:"#258ce5",dark:"#125ca8",soft:"#e0f1ff",bg:"#f0f8ff",accent:"#ffd24e"},
+  {main:"#e85a80",dark:"#a92e56",soft:"#ffe6ee",bg:"#fff3f6",accent:"#ffc94b"},
+  {main:"#20aa91",dark:"#08725e",soft:"#dcfff5",bg:"#f0fffa",accent:"#ffcc46"},
+  {main:"#e49a20",dark:"#9d5d00",soft:"#fff0cc",bg:"#fff9eb",accent:"#ed5c9e"}
+];
+
+const names=[
+  "المرحلة الأولى","المرحلة الثانية","المرحلة الثالثة",
+  "المرحلة الرابعة","المرحلة الخامسة","المرحلة السادسة",
+  "المرحلة السابعة","المرحلة الثامنة","المرحلة التاسعة",
+  "المرحلة الأخيرة"
+];
+
+const icons=["🌱","⭐","💎","🎈","🦋","🌈","🏅","🎁","🚀","🏆"];
+
+const score=document.getElementById("score");
+const progress=document.getElementById("progress");
+const percentage=document.getElementById("percentage");
+const level=document.getElementById("level");
+const levelIcon=document.getElementById("levelIcon");
+const milestoneText=document.getElementById("milestoneText");
+const addButton=document.getElementById("add");
+const endScreen=document.getElementById("endScreen");
+
+function ar(n){
+  return n.toLocaleString("ar-EG");
+}
+
+function createSteps(){
+  const box=document.getElementById("steps");
+  box.innerHTML="";
+  for(let i=1;i<=10;i++){
+    const el=document.createElement("div");
+    el.className="step";
+    el.id="step"+i;
+    box.appendChild(el);
+  }
+}
+
+function update(){
+  const stage=Math.min(9,Math.floor(count/10));
+  const theme=themes[stage];
+
+  document.documentElement.style.setProperty("--main",theme.main);
+  document.documentElement.style.setProperty("--dark",theme.dark);
+  document.documentElement.style.setProperty("--soft",theme.soft);
+  document.documentElement.style.setProperty("--bg",theme.bg);
+  document.documentElement.style.setProperty("--accent",theme.accent);
+
+  score.textContent=ar(count);
+  progress.style.width=count+"%";
+  percentage.textContent=ar(count)+"٪";
+
+  level.textContent=count===100?"اكتملت الرحلة":names[stage];
+  levelIcon.textContent=icons[stage];
+
+  for(let i=1;i<=10;i++){
+    const el=document.getElementById("step"+i);
+    el.classList.toggle("done",count>=i*10);
+    el.classList.toggle("active",count>=(i-1)*10&&count<i*10);
+  }
+
+  milestoneText.textContent=count===100
+    ?"أتممت المائة"
+    :count===0
+    ?"ابدأ رحلتك"
+    :"باقي "+ar(100-count)+" صلاة";
+
+  document.getElementById("notice30").classList.toggle("visible",count>=30);
+  document.getElementById("notice60").classList.toggle("visible",count>=60);
+
+  addButton.disabled=count>=100;
+  addButton.textContent=count>=100?"اكتملت الرحلة":"صلِّ على النبي ﷺ";
+
+  localStorage.setItem("salawat_count",count);
+}
+
+function showToast(message){
+  const t=document.getElementById("toast");
+  t.textContent=message;
+  t.classList.add("show");
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>t.classList.remove("show"),1800);
+}
+
+function addOne(){
+  if(count>=100)return;
+
+  count++;
+  update();
+
+  score.classList.remove("bump");
+  void score.offsetWidth;
+  score.classList.add("bump");
+  setTimeout(()=>score.classList.remove("bump"),220);
+
+  if(count===30){
+    showToast("وصلت إلى ٣٠ صلاة");
+    setTimeout(()=>{
+      document.getElementById("notice30")
+        .scrollIntoView({behavior:"smooth",block:"nearest"});
+    },250);
+  }
+
+  if(count===60){
+    showToast("وصلت إلى ٦٠ صلاة");
+    setTimeout(()=>{
+      document.getElementById("notice60")
+        .scrollIntoView({behavior:"smooth",block:"nearest"});
+    },250);
+  }
+
+  if(count===100){
+    setTimeout(()=>{
+      endScreen.classList.add("show");
+    },350);
+  }
+}
+
+function undo(){
+  if(count===0){
+    showToast("العداد عند الصفر");
+    return;
+  }
+  count--;
+  endScreen.classList.remove("show");
+  update();
+}
+
+function reset(){
+  if(!confirm("هل تريد إعادة العداد إلى الصفر؟"))return;
+  count=0;
+  endScreen.classList.remove("show");
+  update();
+  showToast("بدأت رحلة جديدة");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function newJourney(){
+  count=0;
+  endScreen.classList.remove("show");
+  update();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+createSteps();
+update();
+
+if(count===100){
+  endScreen.classList.add("show");
+}
+</script>
+</body>
+</html>
