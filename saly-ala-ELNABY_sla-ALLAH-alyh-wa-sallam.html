@@ -4,121 +4,184 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#7655df">
+<meta name="theme-color" content="#6754d9">
 <title>رحلة المائة ﷺ</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap');
 
 :root{
-  --main:#7655df;
-  --dark:#5434b4;
-  --soft:#eee8ff;
-  --bg:#f5f1ff;
-  --accent:#ffbd43;
+  --main:#6754d9;
+  --dark:#4431a9;
+  --soft:#eeeaff;
+  --bg:#f4f2ff;
+  --accent:#ffc94f;
 }
 
 *{box-sizing:border-box}
 
 body{
   margin:0;
-  padding:16px 11px 25px;
+  min-height:100vh;
+  padding:25px 13px 35px;
   font-family:'Tajawal',sans-serif;
   color:#39334f;
-  background:var(--bg);
-  transition:background .6s;
+  background:
+    radial-gradient(circle at 5% 10%,#fff 0,transparent 25%),
+    radial-gradient(circle at 95% 35%,#e5e0ff 0,transparent 30%),
+    var(--bg);
+  transition:background .7s;
+  overflow-x:hidden;
+}
+
+body:before,body:after{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  border-radius:50%;
+  pointer-events:none;
+}
+
+body:before{
+  width:180px;height:180px;
+  top:12%;right:-115px;
+  background:var(--soft);
+}
+
+body:after{
+  width:130px;height:130px;
+  bottom:5%;left:-85px;
+  background:#ffe9bd;
+  opacity:.55;
 }
 
 .container{
-  max-width:460px;
+  max-width:450px;
   margin:auto;
+  position:relative;
 }
 
 .header{
   text-align:center;
-  margin-bottom:16px;
+  margin-bottom:19px;
+  animation:drop .7s ease both;
 }
 
 .logo{
-  display:inline-block;
-  padding:9px 24px;
-  background:var(--main);
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:12px 25px;
   color:white;
-  border-radius:15px 15px 5px 15px;
-  font-size:22px;
+  font-size:23px;
   font-weight:900;
-  box-shadow:0 4px 0 var(--dark);
-  transition:background .5s;
+  border-radius:18px 18px 18px 5px;
+  background:linear-gradient(135deg,var(--main),var(--dark));
+  box-shadow:0 6px 0 rgba(50,35,120,.17),
+             0 12px 25px rgba(80,60,170,.17);
+  transition:background .5s,transform .3s;
+}
+
+.logo:before{
+  content:"✦";
+  color:var(--accent);
+  font-size:19px;
 }
 
 .permanent-hadith{
-  background:#fff7d9;
-  border:2px solid #f5d77b;
-  border-radius:17px;
-  padding:12px;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(125deg,#fff8e3,#fffdf6);
+  border:2px solid #f3d78b;
+  border-radius:21px;
+  padding:16px 13px;
   text-align:center;
-  margin-bottom:13px;
+  margin-bottom:17px;
+  box-shadow:0 5px 0 #f0e4c7;
+  animation:rise .7s .1s both;
+}
+
+.permanent-hadith:after{
+  content:"✦";
+  position:absolute;
+  left:12px;top:3px;
+  color:#f2d17b;
+  font-size:25px;
 }
 
 .permanent-hadith .label{
   color:#a67517;
   font-size:12px;
-  font-weight:800;
-  margin-bottom:5px;
+  font-weight:900;
+  margin-bottom:7px;
 }
 
 .permanent-hadith .text{
   color:#70521b;
-  font-size:16px;
-  line-height:1.8;
+  font-size:17px;
+  line-height:1.9;
   font-weight:900;
 }
 
 .permanent-hadith .source{
   color:#a58a56;
   font-size:11px;
-  margin-top:4px;
+  margin-top:5px;
 }
 
 .panel{
-  background:white;
-  border:2px solid #e9e3f6;
-  border-radius:23px;
-  padding:15px;
-  box-shadow:0 4px 0 #e4def1;
+  position:relative;
+  background:rgba(255,255,255,.94);
+  border:2px solid rgba(225,219,246,.9);
+  border-radius:28px;
+  padding:18px 16px;
+  box-shadow:0 7px 0 #e6e0f3,
+             0 15px 35px rgba(79,61,130,.07);
+  animation:rise .8s .2s both;
 }
 
 .level-row{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:12px;
+  margin-bottom:17px;
 }
 
 .level{
   background:var(--soft);
   color:var(--dark);
-  padding:7px 13px;
-  border-radius:25px;
+  padding:8px 16px;
+  border-radius:12px 20px 20px 20px;
   font-size:13px;
   font-weight:900;
   transition:.5s;
 }
 
-.level-icon{font-size:21px}
+.level-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:43px;height:43px;
+  border-radius:15px;
+  background:#fff3d5;
+  font-size:23px;
+  box-shadow:0 3px 0 #f0e3c6;
+  animation:float 3s ease-in-out infinite;
+}
 
 .progress-label{
   display:flex;
   justify-content:space-between;
   color:#9991aa;
   font-size:12px;
-  font-weight:800;
-  margin-bottom:6px;
+  font-weight:900;
+  margin-bottom:8px;
 }
 
 .progress{
-  height:10px;
-  background:#eeeaf5;
+  height:13px;
+  padding:2px;
+  background:#eeebf5;
   border-radius:20px;
   overflow:hidden;
 }
@@ -128,163 +191,224 @@ body{
   height:100%;
   background:linear-gradient(90deg,var(--accent),var(--main));
   border-radius:20px;
-  transition:width .4s,background .5s;
+  transition:width .65s cubic-bezier(.2,.8,.2,1);
+  position:relative;
+}
+
+.progress-fill:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,transparent,rgba(255,255,255,.5),transparent);
+  animation:shine 2.5s infinite;
 }
 
 .score-area{
+  position:relative;
   text-align:center;
-  padding:22px 5px 15px;
+  padding:27px 5px 21px;
+  margin:15px 0 8px;
+  background:linear-gradient(145deg,#faf9ff,#f1efff);
+  border-radius:23px;
+  overflow:hidden;
+}
+
+.score-area:before{
+  content:"";
+  position:absolute;
+  width:120px;height:120px;
+  border:15px solid var(--soft);
+  border-radius:50%;
+  top:-70px;right:-45px;
+  opacity:.7;
+}
+
+.score-area:after{
+  content:"✦";
+  position:absolute;
+  bottom:12px;left:17px;
+  font-size:25px;
+  color:var(--accent);
+  opacity:.7;
 }
 
 .score-caption{
+  position:relative;
   color:#928aa4;
   font-size:14px;
-  font-weight:800;
+  font-weight:900;
 }
 
 .score{
+  position:relative;
   color:var(--main);
-  font-size:86px;
-  line-height:1.2;
+  font-size:91px;
+  line-height:1.25;
   font-weight:900;
   direction:ltr;
-  text-shadow:3px 4px 0 var(--soft);
+  text-shadow:4px 5px 0 var(--soft);
   transition:color .5s,transform .2s;
 }
 
-.score.bump{transform:scale(1.1)}
+.score.bump{animation:counterPop .3s ease}
 
 .score-total{
+  position:relative;
   color:#aaa3b7;
   font-size:13px;
-  font-weight:700;
+  font-weight:800;
 }
 
 .add{
+  position:relative;
   display:block;
   width:100%;
-  margin-top:12px;
-  padding:16px;
+  margin-top:16px;
+  padding:18px;
   border:0;
-  border-radius:16px;
-  background:linear-gradient(120deg,var(--main),var(--dark));
+  border-radius:17px;
+  background:linear-gradient(115deg,var(--main),var(--dark));
   color:white;
   font-family:inherit;
-  font-size:20px;
+  font-size:21px;
   font-weight:900;
-  box-shadow:0 5px 0 var(--dark);
+  box-shadow:0 6px 0 var(--dark),
+             0 10px 20px rgba(80,60,170,.15);
   cursor:pointer;
-  transition:background .5s,transform .15s;
+  transition:background .5s,transform .15s,box-shadow .15s;
+  overflow:hidden;
+}
+
+.add:before{
+  content:"✦";
+  position:absolute;
+  left:20px;top:13px;
+  color:var(--accent);
+  opacity:.8;
+  font-size:19px;
 }
 
 .add:active{
-  transform:translateY(4px);
+  transform:translateY(5px) scale(.98);
   box-shadow:0 1px 0 var(--dark);
 }
 
-.add:disabled{opacity:.6}
+.add:disabled{
+  opacity:.6;
+  cursor:default;
+}
 
 .controls{
   display:flex;
-  gap:9px;
-  margin-top:12px;
+  gap:10px;
+  margin-top:14px;
 }
 
 .control{
   flex:1;
-  padding:10px 5px;
-  border:2px solid #e9e4f3;
-  border-radius:12px;
-  background:white;
+  padding:12px 5px;
+  border:2px solid #eae5f5;
+  border-radius:14px;
+  background:#faf9ff;
   color:#756a91;
   font-family:inherit;
   font-size:13px;
   font-weight:900;
   cursor:pointer;
+  transition:.2s;
+}
+
+.control:active{
+  transform:scale(.96);
+  background:var(--soft);
 }
 
 .steps{
   display:flex;
-  gap:5px;
-  margin-top:19px;
+  gap:6px;
+  margin-top:23px;
 }
 
 .step{
   flex:1;
-  height:8px;
+  height:9px;
   border-radius:20px;
   background:#eae7f2;
-  transition:background .4s,transform .3s;
+  transition:background .5s,transform .4s;
 }
 
 .step.done{background:var(--main)}
+
 .step.active{
   background:var(--accent);
-  transform:scaleY(1.5);
+  transform:scaleY(1.7);
+  box-shadow:0 2px 5px rgba(240,180,40,.25);
 }
 
 .milestone-text{
   text-align:center;
   color:#aaa2b8;
   font-size:12px;
-  font-weight:700;
-  margin-top:9px;
+  font-weight:800;
+  margin-top:12px;
 }
 
 .notice{
   display:none;
-  margin-top:14px;
-  padding:13px;
-  border-radius:16px;
-  animation:show .4s ease;
+  margin-top:18px;
+  padding:16px;
+  border-radius:20px;
+  animation:noticeIn .6s ease both;
 }
 
 .notice.visible{display:block}
 
 .notice h3{
-  font-size:15px;
-  margin:0 0 8px;
+  font-size:16px;
+  margin:0 0 12px;
   font-weight:900;
 }
 
 .notice p{
-  margin:6px 0;
+  margin:8px 0;
   font-size:14px;
-  line-height:1.85;
+  line-height:1.95;
   font-weight:700;
 }
 
 .notice .hadith{
-  font-size:15px;
+  font-size:16px;
   font-weight:900;
 }
 
 .notice .source{
   font-size:11px;
   opacity:.75;
-  margin-top:8px;
+  margin-top:10px;
 }
 
 .notice30{
-  background:#e4f8ff;
-  border:2px solid #85d9ef;
+  background:linear-gradient(140deg,#e5f9ff,#f4fcff);
+  border:2px solid #91dcef;
   color:#235e78;
+  box-shadow:0 4px 0 #d5eef5;
 }
 
 .notice60{
-  background:#fff1dc;
+  background:linear-gradient(140deg,#fff2dc,#fffaf0);
   border:2px solid #ffd18a;
   color:#79501e;
+  box-shadow:0 4px 0 #f6e5ca;
 }
 
 .friendly{
   background:white;
-  border:1px dashed #e6bd68;
-  border-radius:12px;
-  padding:11px;
-  margin-top:10px;
+  border:2px dashed #e8c477;
+  border-radius:15px;
+  padding:13px;
+  margin-top:13px;
   color:#66512d;
-  line-height:1.85;
+  line-height:2;
   font-size:13px;
   font-weight:700;
 }
@@ -293,20 +417,21 @@ body{
 
 .toast{
   position:fixed;
-  bottom:18px;
+  bottom:22px;
   left:50%;
   transform:translate(-50%,20px);
   opacity:0;
   background:#40365f;
   color:white;
-  padding:10px 19px;
+  padding:12px 22px;
   border-radius:30px;
   font-weight:900;
   font-size:13px;
-  transition:.25s;
-  z-index:10;
+  transition:.3s;
+  z-index:300;
   white-space:nowrap;
   pointer-events:none;
+  box-shadow:0 5px 20px #30234c30;
 }
 
 .toast.show{
@@ -314,38 +439,127 @@ body{
   transform:translate(-50%,0);
 }
 
-/* شاشة النهاية */
+/* الفرقعة العشوائية الجديدة */
+
+.pop-particle{
+  position:fixed;
+  z-index:200;
+  pointer-events:none;
+  left:0;
+  top:0;
+  font-weight:900;
+  line-height:1;
+  will-change:transform,opacity;
+  animation:randomParticle var(--duration) cubic-bezier(.12,.72,.25,1) forwards;
+}
+
+@keyframes randomParticle{
+  0%{
+    opacity:0;
+    transform:translate(-50%,-50%) translate(0,0) scale(.1) rotate(0deg);
+  }
+  12%{opacity:1}
+  65%{
+    opacity:1;
+    transform:
+      translate(-50%,-50%)
+      translate(var(--x),var(--y))
+      scale(var(--peak))
+      rotate(var(--rotation));
+  }
+  100%{
+    opacity:0;
+    transform:
+      translate(-50%,-50%)
+      translate(var(--end-x),var(--end-y))
+      scale(.15)
+      rotate(calc(var(--rotation) * 1.5));
+  }
+}
+
+.pop-ring{
+  position:fixed;
+  z-index:199;
+  pointer-events:none;
+  left:0;
+  top:0;
+  width:var(--ring-size);
+  height:var(--ring-size);
+  border:var(--ring-border) solid var(--ring-color);
+  border-radius:50%;
+  transform:translate(-50%,-50%) scale(.2);
+  animation:randomRing var(--ring-duration) ease-out forwards;
+}
+
+@keyframes randomRing{
+  0%{opacity:.9;transform:translate(-50%,-50%) scale(.2)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(var(--ring-scale))}
+}
+
+.pop-flash{
+  position:fixed;
+  z-index:198;
+  pointer-events:none;
+  left:0;
+  top:0;
+  width:var(--flash-size);
+  height:var(--flash-size);
+  border-radius:50%;
+  background:radial-gradient(circle,var(--flash-color),transparent 70%);
+  transform:translate(-50%,-50%) scale(.2);
+  animation:randomFlash var(--flash-duration) ease-out forwards;
+}
+
+@keyframes randomFlash{
+  0%{opacity:.9;transform:translate(-50%,-50%) scale(.2)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(2.8)}
+}
+
 .end-screen{
   position:fixed;
   inset:0;
-  z-index:50;
+  z-index:250;
   display:none;
   align-items:center;
   justify-content:center;
   padding:20px;
-  background:rgba(39,29,75,.82);
-  backdrop-filter:blur(7px);
+  background:rgba(40,31,79,.82);
+  backdrop-filter:blur(9px);
 }
 
 .end-screen.show{
   display:flex;
-  animation:show .4s ease;
+  animation:fade .4s ease;
 }
 
 .end-card{
+  position:relative;
   width:min(100%,370px);
-  background:white;
-  border-radius:27px;
-  padding:30px 20px 25px;
+  background:linear-gradient(145deg,#fff,#faf8ff);
+  border-radius:30px;
+  padding:32px 21px 26px;
   text-align:center;
-  border:4px solid var(--accent);
+  border:3px solid var(--accent);
   box-shadow:0 8px 0 var(--dark);
-  animation:pop .5s ease;
+  animation:celebrate .55s cubic-bezier(.2,.8,.2,1);
+  overflow:hidden;
 }
 
+.end-card:before,.end-card:after{
+  content:"✦";
+  position:absolute;
+  color:var(--accent);
+  font-size:30px;
+  opacity:.7;
+}
+
+.end-card:before{top:15px;right:17px}
+.end-card:after{bottom:15px;left:17px}
+
 .end-icon{
-  font-size:55px;
-  margin-bottom:10px;
+  font-size:61px;
+  margin-bottom:12px;
+  animation:float 2s infinite;
 }
 
 .end-card h2{
@@ -358,52 +572,93 @@ body{
   color:#817895;
   font-size:15px;
   font-weight:700;
-  line-height:1.8;
-  margin:12px 0 20px;
+  line-height:1.9;
+  margin:13px 0 20px;
 }
 
 .end-count{
   background:var(--soft);
-  border-radius:16px;
-  padding:12px;
+  border-radius:17px;
+  padding:14px;
   color:var(--dark);
-  font-size:24px;
+  font-size:26px;
   font-weight:900;
-  margin-bottom:18px;
+  margin-bottom:20px;
 }
 
 .restart{
   width:100%;
-  padding:14px;
+  padding:15px;
   border:0;
   border-radius:15px;
-  background:var(--main);
+  background:linear-gradient(120deg,var(--main),var(--dark));
   color:white;
   font-family:inherit;
   font-size:17px;
   font-weight:900;
   cursor:pointer;
-  box-shadow:0 4px 0 var(--dark);
+  box-shadow:0 5px 0 var(--dark);
 }
 
 .restart:active{
   transform:translateY(3px);
-  box-shadow:0 1px 0 var(--dark);
+  box-shadow:0 2px 0 var(--dark);
 }
 
-@keyframes show{
-  from{opacity:0;transform:translateY(8px)}
+@keyframes drop{
+  from{opacity:0;transform:translateY(-15px)}
   to{opacity:1;transform:translateY(0)}
 }
 
-@keyframes pop{
-  from{opacity:0;transform:scale(.85)}
-  to{opacity:1;transform:scale(1)}
+@keyframes rise{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes noticeIn{
+  from{opacity:0;transform:translateY(20px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+
+@keyframes shine{
+  0%{transform:translateX(100%)}
+  100%{transform:translateX(-100%)}
+}
+
+@keyframes counterPop{
+  0%{transform:scale(1)}
+  45%{transform:scale(1.13) rotate(-2deg)}
+  100%{transform:scale(1)}
+}
+
+@keyframes fade{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+@keyframes celebrate{
+  from{opacity:0;transform:scale(.8) translateY(20px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
 }
 
 @media(max-width:360px){
-  .score{font-size:72px}
+  body{padding:17px 10px}
+  .score{font-size:76px}
   .logo{font-size:20px}
+  .panel{padding:14px 12px}
+  .notice{padding:12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
 }
 </style>
 </head>
@@ -411,98 +666,97 @@ body{
 <body>
 <div class="container">
 
-  <header class="header">
-    <div class="logo">رحلة المائة ﷺ</div>
-  </header>
+<header class="header">
+  <div class="logo">رحلة المائة ﷺ</div>
+</header>
 
-  <section class="permanent-hadith">
-    <div class="label">فضل الصلاة على النبي ﷺ</div>
-    <div class="text">
-      «مَنْ صَلَّى عَلَيَّ وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا»
-    </div>
-    <div class="source">رواه مسلم (٤٠٨)</div>
+<section class="permanent-hadith">
+  <div class="label">فضل الصلاة على النبي ﷺ</div>
+  <div class="text">
+    «مَنْ صَلَّى عَلَيَّ وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا»
+  </div>
+  <div class="source">رواه مسلم (٤٠٨)</div>
+</section>
+
+<main class="panel">
+
+  <div class="level-row">
+    <span class="level" id="level">المرحلة الأولى</span>
+    <span class="level-icon" id="levelIcon">🌱</span>
+  </div>
+
+  <div class="progress-label">
+    <span>التقدم</span>
+    <span id="percentage">٠٪</span>
+  </div>
+
+  <div class="progress">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+
+  <section class="score-area">
+    <div class="score-caption">عدد الصلوات</div>
+    <div class="score" id="score">٠</div>
+    <div class="score-total">من ١٠٠</div>
   </section>
 
-  <main class="panel">
+  <button class="add" id="add" onclick="addOne()">
+    صلِّ على النبي ﷺ
+  </button>
 
-    <div class="level-row">
-      <span class="level" id="level">المرحلة الأولى</span>
-      <span class="level-icon" id="levelIcon">🌱</span>
+  <div class="controls">
+    <button class="control" onclick="undo()">↩ تراجع</button>
+    <button class="control" onclick="reset()">⟳ إعادة العداد</button>
+  </div>
+
+  <div class="steps" id="steps"></div>
+  <div class="milestone-text" id="milestoneText">ابدأ رحلتك</div>
+
+  <section class="notice notice30" id="notice30">
+    <h3>وقفة عند ٣٠ صلاة</h3>
+    <p class="hadith">
+      «إِنَّ مِنْ أَفْضَلِ أَيَّامِكُمْ يَوْمَ الْجُمُعَةِ، فَأَكْثِرُوا عَلَيَّ مِنَ الصَّلَاةِ فِيهِ، فَإِنَّ صَلَاتَكُمْ مَعْرُوضَةٌ عَلَيَّ».
+    </p>
+    <p>
+      قالوا: يا رسول الله، وكيف تعرض صلاتنا عليك وقد أرمت؟
+      فقال: «إِنَّ اللَّهَ عَزَّ وَجَلَّ حَرَّمَ عَلَى الْأَرْضِ أَجْسَادَ الْأَنْبِيَاءِ».
+    </p>
+    <div class="source">
+      من حديث أوس بن أوس رضي الله عنه، رواه أبو داود (١٠٤٧)، والنسائي (١٣٧٤)، وابن ماجه (١٠٨٥). صححه الألباني.
+    </div>
+  </section>
+
+  <section class="notice notice60" id="notice60">
+    <h3>وقفة عند ٦٠ صلاة</h3>
+    <p class="hadith">
+      «مَنْ غَسَّلَ يَوْمَ الْجُمُعَةِ وَاغْتَسَلَ، ثُمَّ بَكَّرَ وَابْتَكَرَ، وَمَشَى وَلَمْ يَرْكَبْ، وَدَنَا مِنَ الْإِمَامِ فَاسْتَمَعَ وَلَمْ يَلْغُ، كَانَ لَهُ بِكُلِّ خُطْوَةٍ عَمَلُ سَنَةٍ، أَجْرُ صِيَامِهَا وَقِيَامِهَا».
+    </p>
+    <div class="source">
+      رواه أبو داود والترمذي والنسائي وابن ماجه، وصححه الألباني.
     </div>
 
-    <div class="progress-label">
-      <span>التقدم</span>
-      <span id="percentage">٠٪</span>
+    <div class="friendly">
+      <strong>يعني الحديث بيقول لنا إيه؟</strong>
+      <br>
+      في حديث عن النبي ﷺ بيقول: إن اللي بــ........
+      <br>
+      1/ يتوضا ويغتسل 💦
+      <br>
+      2/ وييجي بدري. ومن أول الخطبة.. ويسمعها كويس ويركز فيها...
+      <br>
+      3/ وميتكلمش مع حد خالص خالص.. ويركز وميلعبش حتى في المفاتيح او في ظوافره او فالسجادة.. 😅
+      <br>
+      4/ ويمشي للمسجد من غير عربية او عجلة 🚲
+      <br>
+      اللي يعمل دا كله هيكون ليه بكل خطوة للمسجد
+      <br>
+      <strong>* صيام سنة كاملة وقيام ليلها! *</strong>
     </div>
+  </section>
 
-    <div class="progress">
-      <div class="progress-fill" id="progress"></div>
-    </div>
-
-    <section class="score-area">
-      <div class="score-caption">عدد الصلوات</div>
-      <div class="score" id="score">٠</div>
-      <div class="score-total">من ١٠٠</div>
-    </section>
-
-    <button class="add" id="add" onclick="addOne()">
-      صلِّ على النبي ﷺ
-    </button>
-
-    <div class="controls">
-      <button class="control" onclick="undo()">↩ تراجع</button>
-      <button class="control" onclick="reset()">⟳ إعادة العداد</button>
-    </div>
-
-    <div class="steps" id="steps"></div>
-    <div class="milestone-text" id="milestoneText">ابدأ رحلتك</div>
-
-    <section class="notice notice30" id="notice30">
-      <h3>وقفة عند ٣٠ صلاة</h3>
-      <p class="hadith">
-        «إِنَّ مِنْ أَفْضَلِ أَيَّامِكُمْ يَوْمَ الْجُمُعَةِ، فَأَكْثِرُوا عَلَيَّ مِنَ الصَّلَاةِ فِيهِ، فَإِنَّ صَلَاتَكُمْ مَعْرُوضَةٌ عَلَيَّ».
-      </p>
-      <p>
-        قالوا: يا رسول الله، وكيف تعرض صلاتنا عليك وقد أرمت؟
-        فقال: «إِنَّ اللَّهَ عَزَّ وَجَلَّ حَرَّمَ عَلَى الْأَرْضِ أَجْسَادَ الْأَنْبِيَاءِ».
-      </p>
-      <div class="source">
-        من حديث أوس بن أوس رضي الله عنه، رواه أبو داود (١٠٤٧)، والنسائي (١٣٧٤)، وابن ماجه (١٠٨٥). صححه الألباني.
-      </div>
-    </section>
-
-    <section class="notice notice60" id="notice60">
-      <h3>وقفة عند ٦٠ صلاة</h3>
-      <p class="hadith">
-        «مَنْ غَسَّلَ يَوْمَ الْجُمُعَةِ وَاغْتَسَلَ، ثُمَّ بَكَّرَ وَابْتَكَرَ، وَمَشَى وَلَمْ يَرْكَبْ، وَدَنَا مِنَ الْإِمَامِ فَاسْتَمَعَ وَلَمْ يَلْغُ، كَانَ لَهُ بِكُلِّ خُطْوَةٍ عَمَلُ سَنَةٍ، أَجْرُ صِيَامِهَا وَقِيَامِهَا».
-      </p>
-      <div class="source">
-        رواه أبو داود والترمذي والنسائي وابن ماجه، وصححه الألباني.
-      </div>
-
-      <div class="friendly">
-        <strong>يعني الحديث بيقول لنا إيه؟</strong>
-        <br>
-        في حديث عن النبي ﷺ بيقول: إن اللي بــ........
-        <br>
-        1/ يتوضا ويغتسل 💦
-        <br>
-        2/ وييجي بدري. ومن أول الخطبة.. ويسمعها كويس ويركز فيها...
-        <br>
-        3/ وميتكلمش مع حد خالص خالص.. ويركز وميلعبش حتى في المفاتيح او في ظوافره او فالسجادة.. 😅
-        <br>
-        4/ ويمشي للمسجد من غير عربية او عجلة 🚲
-        <br>
-        اللي يعمل دا كله هيكون ليه بكل خطوة للمسجد
-        <br>
-        <strong>* صيام سنة كاملة وقيام ليلها! *</strong>
-      </div>
-    </section>
-
-  </main>
+</main>
 </div>
 
-<!-- شاشة النهاية -->
 <div class="end-screen" id="endScreen">
   <div class="end-card">
     <div class="end-icon">🏆</div>
@@ -520,11 +774,11 @@ let count=Number(localStorage.getItem("salawat_count")||0);
 count=Math.max(0,Math.min(100,count));
 
 const themes=[
-  {main:"#7655df",dark:"#5434b4",soft:"#eee8ff",bg:"#f5f1ff",accent:"#ffbd43"},
-  {main:"#ef4c9c",dark:"#b92570",soft:"#ffe3f1",bg:"#fff1f8",accent:"#ffd34f"},
-  {main:"#11aeca",dark:"#087a9a",soft:"#ddf8ff",bg:"#effcff",accent:"#ffcc46"},
-  {main:"#35b96e",dark:"#18834a",soft:"#e0ffeb",bg:"#f1fff5",accent:"#ffca45"},
-  {main:"#ed9d22",dark:"#a96308",soft:"#fff0d4",bg:"#fff9ed",accent:"#f15a9a"},
+  {main:"#6754d9",dark:"#4431a9",soft:"#eeeaff",bg:"#f4f2ff",accent:"#ffc94f"},
+  {main:"#e94d91",dark:"#b62b68",soft:"#ffe5f1",bg:"#fff1f8",accent:"#ffd34f"},
+  {main:"#12a9c4",dark:"#08758e",soft:"#ddf8ff",bg:"#effcff",accent:"#ffcc46"},
+  {main:"#32ad70",dark:"#167747",soft:"#e0ffeb",bg:"#f1fff5",accent:"#ffca45"},
+  {main:"#e69b29",dark:"#a45e09",soft:"#fff0d4",bg:"#fff9ed",accent:"#ed5c9e"},
   {main:"#8b56dc",dark:"#5930a4",soft:"#eee3ff",bg:"#f7f1ff",accent:"#ffcc48"},
   {main:"#258ce5",dark:"#125ca8",soft:"#e0f1ff",bg:"#f0f8ff",accent:"#ffd24e"},
   {main:"#e85a80",dark:"#a92e56",soft:"#ffe6ee",bg:"#fff3f6",accent:"#ffc94b"},
@@ -554,6 +808,14 @@ function ar(n){
   return n.toLocaleString("ar-EG");
 }
 
+function random(min,max){
+  return Math.random()*(max-min)+min;
+}
+
+function pick(array){
+  return array[Math.floor(Math.random()*array.length)];
+}
+
 function createSteps(){
   const box=document.getElementById("steps");
   box.innerHTML="";
@@ -562,6 +824,119 @@ function createSteps(){
     el.className="step";
     el.id="step"+i;
     box.appendChild(el);
+  }
+}
+
+/* الفرقعة العشوائية الجديدة */
+function popEffect(){
+
+  const rect=addButton.getBoundingClientRect();
+  const x=rect.left+rect.width/2;
+  const y=rect.top+rect.height/2;
+
+  const symbols=[
+    "✦","✧","●","✺","★","◆","•",
+    "✿","✴","✳","❋","⬟","✷","❖"
+  ];
+
+  const colors=[
+    "#ffc94f","#ff70a6","#63c8ef",
+    "#9c83ff","#63d69a","#ff9259",
+    "#e85aab","#45b8a9","#ffffff"
+  ];
+
+  const stage=Math.min(9,Math.floor(count/10));
+  const theme=themes[stage];
+
+  // عدد الجزيئات يتغير في كل ضغطة
+  const particleCount=Math.floor(random(13,25));
+
+  // مركز الانفجار قد يتحرك قليلًا في كل مرة
+  const centerX=x+random(-18,18);
+  const centerY=y+random(-12,12);
+
+  // وميض بأحجام وألوان مختلفة
+  const flash=document.createElement("div");
+  flash.className="pop-flash";
+  flash.style.left=centerX+"px";
+  flash.style.top=centerY+"px";
+  flash.style.setProperty("--flash-size",random(45,100)+"px");
+  flash.style.setProperty("--flash-color",
+    `radial-gradient(circle,${pick(colors)}aa,transparent 70%)`);
+  flash.style.setProperty("--flash-duration",random(.3,.65)+"s");
+  document.body.appendChild(flash);
+  flash.addEventListener("animationend",()=>flash.remove());
+
+  // حلقة أو حلقتان عشوائيتان
+  const ringCount=Math.random()>.4?2:1;
+
+  for(let i=0;i<ringCount;i++){
+    const ring=document.createElement("div");
+    ring.className="pop-ring";
+    ring.style.left=(centerX+random(-12,12))+"px";
+    ring.style.top=(centerY+random(-12,12))+"px";
+    ring.style.setProperty("--ring-size",random(12,28)+"px");
+    ring.style.setProperty("--ring-border",random(2,5)+"px");
+    ring.style.setProperty("--ring-color",pick(colors));
+    ring.style.setProperty("--ring-scale",random(3,7));
+    ring.style.setProperty("--ring-duration",random(.4,.8)+"s");
+    document.body.appendChild(ring);
+    ring.addEventListener("animationend",()=>ring.remove());
+  }
+
+  // انفجار الجزيئات في اتجاهات عشوائية تمامًا
+  for(let i=0;i<particleCount;i++){
+
+    const particle=document.createElement("span");
+    particle.className="pop-particle";
+    particle.textContent=pick(symbols);
+
+    const angle=random(0,Math.PI*2);
+    const distance=random(35,125);
+    const extraDistance=random(10,45);
+
+    const dx=Math.cos(angle)*distance;
+    const dy=Math.sin(angle)*distance;
+
+    // حركة نهائية مختلفة لكل جزيء
+    const endX=dx+Math.cos(angle)*extraDistance+random(-15,15);
+    const endY=dy+Math.sin(angle)*extraDistance+random(-15,15);
+
+    particle.style.left=centerX+"px";
+    particle.style.top=centerY+"px";
+
+    particle.style.color=pick(colors);
+    particle.style.fontSize=random(10,25)+"px";
+
+    particle.style.setProperty("--x",dx+"px");
+    particle.style.setProperty("--y",dy+"px");
+    particle.style.setProperty("--end-x",endX+"px");
+    particle.style.setProperty("--end-y",endY+"px");
+
+    particle.style.setProperty("--peak",random(.7,1.6));
+    particle.style.setProperty("--rotation",random(-260,260)+"deg");
+    particle.style.setProperty("--duration",random(.45,.95)+"s");
+
+    document.body.appendChild(particle);
+    particle.addEventListener("animationend",()=>particle.remove());
+  }
+
+  // بعض الضغطات تحصل فيها فرقعة جانبية إضافية
+  if(Math.random()>.55){
+
+    const side=document.createElement("div");
+    side.className="pop-flash";
+
+    side.style.left=(centerX+random(-75,75))+"px";
+    side.style.top=(centerY+random(-65,65))+"px";
+
+    side.style.setProperty("--flash-size",random(25,55)+"px");
+    side.style.setProperty("--flash-color",
+      `radial-gradient(circle,${pick(colors)}bb,transparent 70%)`);
+    side.style.setProperty("--flash-duration",random(.25,.5)+"s");
+
+    document.body.appendChild(side);
+    side.addEventListener("animationend",()=>side.remove());
   }
 }
 
@@ -617,17 +992,18 @@ function addOne(){
   count++;
   update();
 
+  popEffect();
+
   score.classList.remove("bump");
   void score.offsetWidth;
   score.classList.add("bump");
-  setTimeout(()=>score.classList.remove("bump"),220);
 
   if(count===30){
     showToast("وصلت إلى ٣٠ صلاة");
     setTimeout(()=>{
       document.getElementById("notice30")
         .scrollIntoView({behavior:"smooth",block:"nearest"});
-    },250);
+    },350);
   }
 
   if(count===60){
@@ -635,13 +1011,14 @@ function addOne(){
     setTimeout(()=>{
       document.getElementById("notice60")
         .scrollIntoView({behavior:"smooth",block:"nearest"});
-    },250);
+    },350);
   }
 
   if(count===100){
+    showToast("أتممت المائة!");
     setTimeout(()=>{
       endScreen.classList.add("show");
-    },350);
+    },450);
   }
 }
 
